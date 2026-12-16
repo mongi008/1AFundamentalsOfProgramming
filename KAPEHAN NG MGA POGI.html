@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gyu's Coffee | Small-batch roasters &amp; café in Urdaneta City</title>
+  <meta name="description" content="Freshly roasted beans, carefully pulled espresso and pastries baked each morning in Urdaneta City, Pangasinan.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #f6efe4;
+      --dark: #2a1d15;
+      --text: #4a3b31;
+      --muted: #7a6a5e;
+      --accent: #a0522d;
+      --caramel: #d98e5a;
+      --white: #fffdf9;
+      --radius: 22px;
+      --ease: cubic-bezier(.22, .61, .36, 1);
+      --serif: "Fraunces", Georgia, "Times New Roman", serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      margin: 0; font-family: var(--sans); color: var(--text); background: var(--white);
+      line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    h1, h2, h3 { font-family: var(--serif); color: var(--dark); margin: 0; line-height: 1.1; }
+    .container { width: min(1160px, 100% - 40px); margin-inline: auto; }
+    section { padding: 96px 0; }
+
+    /* ---------- Scroll fade-in (CSS only) ---------- */
+    @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: rise linear backwards;
+        animation-timeline: view();
+        animation-range: entry 0% entry 40%;
+      }
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(246, 239, 228, .9); backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(42, 29, 21, .08);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .logo { font-family: var(--serif); font-weight: 700; font-size: 22px; color: var(--dark); text-decoration: none; }
+    .nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+    .nav ul a { position: relative; text-decoration: none; font-size: 15px; font-weight: 500; color: var(--dark); padding: 6px 0; }
+    .nav ul a::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--caramel);
+      transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease);
+    }
+    .nav ul a:hover::after { transform: scaleX(1); }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-block; text-decoration: none; font-weight: 600; font-size: 14px;
+      padding: 14px 26px; border-radius: 999px; border: 2px solid var(--dark);
+      transition: transform .25s var(--ease), background .25s, color .25s, box-shadow .25s;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-dark { background: var(--dark); color: var(--cream); }
+    .btn-dark:hover { box-shadow: 0 12px 22px -12px rgba(42, 29, 21, .7); }
+    .btn-line { background: transparent; color: var(--dark); }
+    .btn-line:hover { background: var(--dark); color: var(--cream); }
+
+    /* ---------- Photos ---------- */
+    .photo { position: relative; overflow: hidden; background: linear-gradient(135deg, #3a291e, #2a1d15); }
+    .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+
+    /* ---------- Hero ---------- */
+    .hero { background: var(--cream); padding: 64px 0 100px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 60px; align-items: center; }
+    .badge-open {
+      display: inline-block; font-size: 13px; font-weight: 600; color: var(--dark);
+      background: var(--white); border-radius: 999px; padding: 7px 14px; margin-bottom: 22px;
+    }
+    .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 18px; }
+    .hero h1 { font-size: clamp(46px, 7vw, 82px); font-weight: 800; letter-spacing: -.02em; }
+    .hero p.lead { font-size: 17px; max-width: 440px; margin: 22px 0 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-photo { aspect-ratio: 5 / 5.2; border-radius: 32px; box-shadow: 0 30px 60px -30px rgba(42, 29, 21, .65); animation: float 7s ease-in-out infinite; }
+    .hero-photo:hover img { transform: scale(1.04); }
+
+    /* ---------- Menu ---------- */
+    .menu-head h2 { font-size: clamp(34px, 4.4vw, 46px); }
+    .menu-head p { margin: 10px 0 0; color: var(--muted); }
+    .cat { margin-top: 52px; }
+    .cat-title { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+    .cat-title h3 { font-size: 26px; }
+    .cat-title::after { content: ""; flex: 1; height: 1px; background: rgba(42, 29, 21, .14); }
+    .grid { display: grid; gap: 22px; grid-template-columns: repeat(4, 1fr); }
+    .grid.three { grid-template-columns: repeat(3, 1fr); }
+
+    .card {
+      background: var(--cream); border-radius: var(--radius); padding: 12px 12px 20px;
+      transition: transform .45s var(--ease), box-shadow .45s var(--ease);
+    }
+    .card:hover { transform: translateY(-8px); box-shadow: 0 26px 40px -26px rgba(42, 29, 21, .55); }
+    .card .photo { aspect-ratio: 4 / 4.6; border-radius: 16px; }
+    .card:hover .photo img { transform: scale(1.08); }
+    .card.float .photo { animation: float 7.5s ease-in-out infinite; }
+    .card.float:hover .photo { animation-play-state: paused; }
+    .badge {
+      position: absolute; left: 10px; top: 10px; z-index: 2; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+      background: rgba(255, 253, 249, .92); color: var(--dark); padding: 5px 11px; border-radius: 999px;
+    }
+    .card-body { padding: 16px 8px 0; }
+    .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .card h4 { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--dark); margin: 0; }
+    .price { font-weight: 600; color: var(--accent); white-space: nowrap; }
+    .card p { margin: 8px 0 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+    .menu-note { margin-top: 34px; font-size: 14px; color: var(--muted); }
+
+    /* ---------- Story ---------- */
+    .story { background: var(--cream); }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .story h2 { font-size: clamp(32px, 4.2vw, 46px); margin-bottom: 22px; }
+    .story p { margin: 0 0 16px; font-size: 17px; }
+    .story-photo { aspect-ratio: 4 / 3.6; border-radius: 28px; box-shadow: 0 30px 60px -34px rgba(42, 29, 21, .6); }
+    .story-photo:hover img { transform: scale(1.04); }
+
+    /* ---------- Visit ---------- */
+    .visit { background: var(--dark); color: #e6d9c8; }
+    .visit h2, .visit h3 { color: var(--cream); }
+    .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+    .visit h2 { font-size: clamp(34px, 4.4vw, 46px); margin-bottom: 20px; }
+    .visit h3 { font-size: 24px; margin-bottom: 14px; }
+    .contact-list { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 8px; }
+    .contact-list a { text-underline-offset: 3px; transition: color .2s; }
+    .contact-list a:hover { color: var(--caramel); }
+    .hours { display: flex; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+    .hours.last { border-bottom: 0; }
+    .visit .btn-dark { background: var(--caramel); border-color: var(--caramel); color: var(--dark); }
+    .map-wrap { margin-top: 28px; border-radius: var(--radius); overflow: hidden; }
+    .map-wrap iframe { width: 100%; height: 230px; border: 0; display: block; filter: saturate(.85); }
+    footer { background: var(--dark); color: #a99886; font-size: 13px; padding: 0 0 36px; }
+    footer .container { border-top: 1px solid rgba(255, 255, 255, .12); padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    footer a { text-underline-offset: 3px; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1020px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .grid.three { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    }
+    @media (max-width: 860px) {
+      section { padding: 68px 0; }
+      .hero { padding: 36px 0 68px; }
+      .hero-grid, .story-grid, .visit-grid { grid-template-columns: 1fr; gap: 38px; }
+      .hero-photo { order: -1; aspect-ratio: 16 / 12; }
+      .nav ul { gap: 18px; }
+    }
+    @media (max-width: 640px) {
+      .grid, .grid.three { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .card { padding: 8px 8px 16px; border-radius: 18px; }
+      .card h4 { font-size: 17px; }
+      .card-top { flex-direction: column; gap: 2px; }
+      .card p { font-size: 13px; }
+    }
+    @media (max-width: 380px) {
+      .grid, .grid.three { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="container nav">
+      <a href="#top" class="logo">Gyu's Coffee</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#story">Our story</a></li>
+          <li><a href="#visit">Visit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="badge-open">Open daily · 8:00 AM – 10:00 PM</div>
+          <p class="eyebrow">Small-batch roasters &amp; café</p>
+          <h1>Slow mornings, well-made coffee.</h1>
+          <p class="lead">Freshly roasted beans, carefully pulled espresso and pastries baked each morning. Come in, sit down, stay a while.</p>
+          <div class="hero-actions">
+            <a class="btn btn-dark" href="#menu">See the menu</a>
+            <a class="btn btn-line" href="#visit">Find us</a>
+          </div>
+        </div>
+
+        <div class="photo hero-photo">
+          <img src="https://images.unsplash.com/photo-1676506739319-70bff65bfc48?auto=format&amp;fit=crop&amp;w=1100&amp;q=75" alt="Milk being poured into a glass of iced coffee">
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MENU ===== -->
+    <section id="menu">
+      <div class="container">
+        <div class="menu-head reveal">
+          <h2>Our menu</h2>
+          <p>A few favourites to get you started. Prices in Philippine pesos. Every coffee is served iced.</p>
+        </div>
+
+        <!-- Espresso -->
+        <div class="cat">
+          <div class="cat-title reveal"><h3>Espresso</h3></div>
+          <div class="grid">
+
+            <article class="card reveal float">
+              <div class="photo">
+                <span class="badge">Iced</span>
+                <img src="https://images.unsplash.com/photo-1561478908-d067fe75a553?auto=format&amp;fit=crop&amp;w=700&amp;q=75" alt="Espresso, served iced" loading="lazy">
+              </div>
+              <div class="card-body">
+                <div class="card-top"><h4>Espresso</h4><span class="price">₱90</span></div>
+                <p>A bold shot of our house blend, poured over ice.</p>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div class="photo">
+                <span class="badge">Iced</span>
+                <img src="https://images.unsplash.com/photo-1611938910238-819a7fa37b6c?auto=format&amp;fit=crop&amp;w=700&amp;q=75" alt="Americano, served iced" loading="lazy">
+              </div>
+              <div class="card-body">
+                <div class="card-top"><h4>Americano</h4><span class="price">₱100</span></div>
+                <p>Espresso and cold water over ice. Clean, crisp, refreshing.</p>
+              </div>
+            </article>
+
+            <article class="card reveal float">
+              <div class="photo">
+                <span class="badge">Iced</span>
+                <img src="https://images.unsplash.com/photo-1592663527359-cf6642f54cff?auto=format&amp;fit=crop&amp;w=700&amp;q=75" alt="Cappuccino, served iced" loading="lazy">
+              </div>
+              <div class="card-body">
+                <div class="card-top"><h4>Cappuccino</h4><span class="price">₱130</span></div>
+                <p>Espresso with cold milk and a creamy swirl on top.</p>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div class="photo">
+                <span class="badge">Iced</span>
+                <img src="https://images.unsplash.com/photo-1767471716700-2b3aa77b1ab6?auto=format&amp;fit=crop&amp;w=700&amp;q=75" alt="Latte, served iced" loading="lazy">
+              </div>
+              <div class="card-body">
+                <div class="card-top"><h4>Latte</h4><span class="price">₱140</span></div>
+                <p>Smooth espresso with milk over ice. Our easy-drinking favourite.</p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Slow brew -->
+        <div class="cat">
+          <div class="cat-title reveal"><h3>Slow brew</h3></div>
+          <div class="grid three">
+
+            <article class="card reveal float">
+              <div class="photo">
+                <span class="badge">Iced</span>
+                <img src="https://images.unsplash.com/photo-1647936900366-f4afc3a26770?auto=format&amp;fit=crop&amp;w=700&amp;q=75" alt="Pour-over, served iced" loading="lazy">
+              </div>
+              <div class="card-body">
+                <div class="card-top"><h4>Pour-over</h4><span class="price">₱150</span></div>
+                <p>Hand-poured straight onto ice. Bright, clean and fruity.</p>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div class="photo">
+                <span class="badge">Iced</span>
+                <img src="https://images.unsplash.com/photo-1758221055824-7f28e5372308?auto=format&amp;fit=crop&amp;w=700&amp;q=75" alt="Cold brew, served iced" loading="lazy">
+              </div>
+              <div class="card-body">
+                <div class="card-top"><h4>Cold brew</h4><span class="price">₱130</span></div>
+                <p>Steeped slowly, served over ice. Deep and naturally sweet.</p>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div class="photo">
+                <span class="badge">Iced</span>
+                <img src="https://images.unsplash.com/photo-1598639298075-9f62f1fc5463?auto=format&amp;fit=crop&amp;w=700&amp;q=75" alt="Batch filter, served iced" loading="lazy">
+              </div>
+              <div class="card-body">
+                <div class="card-top"><h4>Batch filter</h4><span class="price">₱100</span></div>
+                <p>Our daily filter coffee, brewed fresh and chilled.</p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Bakery -->
+        <div class="cat">
+          <div class="cat-title reveal"><h3>Bakery</h3></div>
+          <div class="grid three">
+
+            <article class="card reveal float">
+              <div class="photo">
+                <img src="https://images.unsplash.com/photo-1702090888946-d330cd452f5e?auto=format&amp;fit=crop&amp;w=700&amp;q=75" alt="Butter croissant" loading="lazy">
+              </div>
+              <div class="card-body">
+                <div class="card-top"><h4>Butter croissant</h4><span class="price">₱95</span></div>
+                <p>Flaky, golden layers baked fresh each morning.</p>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div class="photo">
+                <img src="https://images.unsplash.com/photo-1558476007-7a34999acb57?auto=format&amp;fit=crop&amp;w=700&amp;q=75" alt="Banana bread" loading="lazy">
+              </div>
+              <div class="card-body">
+                <div class="card-top"><h4>Banana bread</h4><span class="price">₱85</span></div>
+                <p>Moist, golden slice. Lovely with an iced americano.</p>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div class="photo">
+                <img src="https://images.unsplash.com/photo-1742771737040-ec5f8fb9a9f0?auto=format&amp;fit=crop&amp;w=700&amp;q=75" alt="Cinnamon roll" loading="lazy">
+              </div>
+              <div class="card-body">
+                <div class="card-top"><h4>Cinnamon roll</h4><span class="price">₱110</span></div>
+                <p>Soft, warm and swirled with cinnamon and glaze.</p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <p class="menu-note">Ask us about oat milk, extra shots and syrups.</p>
+      </div>
+    </section>
+
+    <!-- ===== STORY ===== -->
+    <section class="story" id="story">
+      <div class="container story-grid">
+        <div class="reveal">
+          <h2>Roasted with care, served with warmth.</h2>
+          <p>Gyu's Coffee began as a school project, a simple plan to create a coffee of our own. What started in the classroom grew into a real café, and today we're proud to serve Urdaneta City.</p>
+          <p>Every cup is made with the same care we put into that first project. Come visit, taste where it all started, and be part of our story.</p>
+        </div>
+        <div class="photo story-photo">
+          <img src="https://images.unsplash.com/photo-1756158449200-678a8de156ac?auto=format&amp;fit=crop&amp;w=1000&amp;q=75" alt="Café counter with pastries and coffee equipment" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VISIT ===== -->
+    <section class="visit" id="visit">
+      <div class="container visit-grid">
+        <div class="reveal">
+          <h2>Come say hi.</h2>
+          <ul class="contact-list">
+            <li>San Vicente, Urdaneta City, Pangasinan</li>
+            <li><a href="tel:+639639937214">0963 993 7214</a> · <a href="mailto:orpillagian123@gmail.com">orpillagian123@gmail.com</a></li>
+            <li><a href="tel:+639455360816">0945 536 0816</a> · <a href="mailto:yapchiongcoyuan@gmail.com">yapchiongcoyuan@gmail.com</a></li>
+          </ul>
+          <a class="btn btn-dark" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&amp;query=San+Vicente+Urdaneta+City+Pangasinan">Get directions</a>
+        </div>
+
+        <div class="reveal">
+          <h3>Opening hours</h3>
+          <div class="hours"><span>Mon – Fri</span><span>8:00 AM – 10:00 PM</span></div>
+          <div class="hours"><span>Saturday</span><span>8:00 AM – 10:00 PM</span></div>
+          <div class="hours last"><span>Sunday</span><span>8:00 AM – 10:00 PM</span></div>
+          <div class="map-wrap">
+            <iframe title="Map of the Gyu's Coffee area" loading="lazy"
+              src="https://maps.google.com/maps?q=San%20Vicente%2C%20Urdaneta%20City%2C%20Pangasinan&amp;output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© 2026 Gyu's Coffee · Photography from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+</body>
+</html>
